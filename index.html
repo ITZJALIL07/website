@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BlackShark V2 — Écoutez plus</title>
+<meta name="description" content="Casque gaming BlackShark V2 : son surround 7.1, micro ultra-clair et confort extrême. Livraison partout en Algérie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0908;
+    --text: #F3EFE8;
+    --muted: #9A948A;
+    --line: rgba(255,255,255,.1);
+    --accent: #44D62C;
+    --font: "Inter", "Cairo", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; overflow-x: clip; }
+  body[dir="rtl"] { font-family: "Cairo", var(--font); }
+  a { color: inherit; text-decoration: none; }
+  button, select, input { font: inherit; }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+  .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+  header { position: absolute; top: 0; left: 0; right: 0; z-index: 20; }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 84px; gap: 24px; }
+  .logo { font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
+  nav.main { display: flex; gap: 36px; font-size: 15px; color: var(--muted); }
+  nav.main a { transition: color .2s; }
+  nav.main a:hover { color: var(--text); }
+  .lang select {
+    appearance: none; -webkit-appearance: none; cursor: pointer;
+    background: transparent; color: var(--text); border: 1px solid var(--line);
+    border-radius: 999px; padding: 9px 36px 9px 16px; font-size: 14px; font-weight: 600;
+    background-image: linear-gradient(45deg, transparent 50%, var(--text) 50%), linear-gradient(135deg, var(--text) 50%, transparent 50%);
+    background-position: calc(100% - 17px) 55%, calc(100% - 12px) 55%;
+    background-size: 5px 5px; background-repeat: no-repeat;
+  }
+  body[dir="rtl"] .lang select { padding: 9px 16px 9px 36px; background-position: 17px 55%, 12px 55%; }
+
+  /* Hero */
+  .hero {
+    position: relative; min-height: min(68vh, 600px); display: flex; align-items: center;
+    background-color: #0B0A09;
+    background-image: url("assets/headset-bg.webp");
+    background-repeat: no-repeat;
+    background-size: min(62vw, 940px) auto;
+    background-position: 88% 52%;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(90deg, rgba(10,9,8,.96) 0%, rgba(10,9,8,.75) 38%, rgba(10,9,8,0) 62%);
+  }
+  .hero-fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; mix-blend-mode: screen; }
+  .hero-inner { position: relative; z-index: 2; width: 100%; padding-top: 80px; padding-bottom: 24px; }
+  .hero-text { max-width: 560px; }
+  .tag { display: inline-block; font-size: 14px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; }
+  h1 { margin-top: 26px; font-size: clamp(50px, 7.4vw, 100px); font-weight: 800; line-height: .98; letter-spacing: -.045em; }
+  h1 span { display: block; color: var(--accent); }
+  .hero-sub { margin-top: 22px; color: var(--muted); font-size: 18px; max-width: 44ch; }
+  .cta-row { margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 16px 28px; border-radius: 999px; border: 1px solid var(--text); cursor: pointer;
+    font-weight: 600; font-size: 16px; background: transparent; color: var(--text);
+    transition: background-color .2s, color .2s;
+  }
+  .btn-solid { background: var(--accent); border-color: var(--accent); color: #04120A; }
+  .btn:hover, .btn:active { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .btn-solid:hover, .btn-solid:active { background: #7CF06A; border-color: #7CF06A; color: #04120A; }
+  .btn:disabled { opacity: .5; cursor: default; }
+
+  .stats { margin-top: 64px; display: flex; flex-wrap: wrap; }
+  .stat { padding-inline-end: 36px; margin-inline-end: 36px; border-inline-end: 1px solid var(--line); }
+  .stat:last-child { border: 0; margin: 0; padding: 0; }
+  .stat b { display: block; font-size: 30px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+  .stat span { color: var(--muted); font-size: 14px; }
+
+  .page-bottom {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(60% 35% at 12% 0%, rgba(68,214,44,.10), transparent 70%),
+      radial-gradient(50% 30% at 100% 100%, rgba(68,214,44,.06), transparent 70%),
+      linear-gradient(180deg, #0A0908 0%, #0C100B 55%, #0A0908 100%);
+  }
+  .page-bottom > * { position: relative; z-index: 2; }
+  .page-bottom .hero-fx { z-index: 0; opacity: .8; }
+  footer { position: relative; z-index: 2; background: #0A0908; }
+
+  section { padding: 80px 0; }
+  .eyebrow { color: var(--muted); font-size: 14px; }
+  h2 { font-size: clamp(34px, 4.4vw, 52px); font-weight: 800; letter-spacing: -.035em; line-height: 1.08; margin-top: 12px; }
+  h2 span { color: var(--accent); }
+  .lead { color: var(--muted); margin-top: 16px; font-size: 17px; max-width: 46ch; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .list { border-top: 1px solid var(--line); }
+  .item { padding: 26px 0; border-bottom: 1px solid var(--line); }
+  .item h3 { font-size: 20px; font-weight: 700; }
+  .item p { color: var(--muted); font-size: 15px; margin-top: 4px; }
+
+  .swatches { display: flex; gap: 14px; margin-top: 30px; align-items: center; }
+  .swatch { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); cursor: pointer; padding: 0; }
+  .swatch[aria-pressed="true"] { outline: 2px solid var(--text); outline-offset: 3px; }
+  .swatch-label { color: var(--muted); font-size: 14px; margin-inline-start: 6px; }
+
+  .band { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: 32px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .band h3 { font-size: 24px; font-weight: 700; }
+  .band p { color: var(--muted); font-size: 15px; margin-top: 4px; }
+
+  .faq { max-width: 820px; margin: 48px auto 0; }
+  details { border-top: 1px solid var(--line); padding: 22px 0; }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--muted); }
+  details[open] summary::after { content: "−"; }
+  details p { color: var(--muted); margin-top: 12px; font-size: 15px; }
+
+  .order { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .price { font-size: 60px; font-weight: 800; letter-spacing: -.04em; margin-top: 22px; }
+  .price small { font-size: 18px; color: var(--muted); font-weight: 600; margin-inline-start: 8px; }
+  form { display: grid; gap: 16px; }
+  label { display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+  input, select.field { background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; color: var(--text); font-size: 16px; }
+  input[aria-invalid="true"] { border-color: #E5484D; }
+  .error { color: #F08080; font-size: 13px; }
+  form .btn { width: 100%; margin-top: 6px; }
+  .thanks { display: none; font-size: 15px; border-top: 1px solid var(--line); padding-top: 16px; }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0; color: var(--muted); font-size: 14px; }
+  footer .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
+
+  @media (max-width: 960px) {
+    nav.main { display: none; }
+    .hero { background-position: 70% center; align-items: flex-end; }
+    .hero::before { background: linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.7) 45%, rgba(10,9,8,.2) 100%); }
+    .hero-inner { padding-top: 40vh; }
+    .split, .order { grid-template-columns: 1fr; }
+    .stat { border: 0; margin: 0 24px 0 0; padding: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; transition-delay: var(--d, 0s); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Models */
+  .models { padding-top: 40px; }
+  .model-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; }
+  .model {
+    position: relative; width: 100%; overflow: hidden; cursor: pointer; text-align: start; color: var(--text);
+    background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.015));
+    border: 1px solid var(--line); border-radius: 24px; padding: 14px 14px 18px;
+    transition: border-color .35s, box-shadow .35s, transform .35s;
+    animation: bob 7s ease-in-out infinite; animation-delay: var(--bob, 0s);
+  }
+  .model:nth-child(2) { --bob: -2.3s; }
+  .model:nth-child(3) { --bob: -4.6s; }
+  .model:hover { border-color: rgba(68,214,44,.5); }
+  .model-img { border-radius: 16px; overflow: hidden; background: #040604; transition: transform .25s ease; transform-style: preserve-3d; }
+  .model-img img { display: block; width: 100%; max-width: 100%; height: auto; object-fit: contain; transition: transform .6s ease; }
+  .image-fallback { display: none; align-items: center; justify-content: center; padding: 12px; color: var(--muted); font-size: 13px; text-align: center; }
+  .model-img.is-missing { position: relative; aspect-ratio: 3 / 2; }
+  .model-img.is-missing .image-fallback { position: absolute; inset: 0; display: flex; }
+  .model-img.is-missing img { display: none; }
+  .model-meta { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 16px; font-weight: 600; }
+  .model-meta .dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); flex: none; }
+  .model.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 24px 70px rgba(68,214,44,.28); }
+  .model.selected::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.16) 50%, transparent 65%);
+    transform: translateX(-120%); animation: sweep 3.4s ease-in-out infinite;
+  }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes sweep { 0% { transform: translateX(-120%); } 60%, 100% { transform: translateX(120%); } }
+
+  /* Hero: the headset slowly drifts */
+  .hero { animation: heroDrift 18s ease-in-out infinite alternate; }
+  @keyframes heroDrift { from { background-position: 88% 52%; } to { background-position: 84% 48%; } }
+
+  @media (max-width: 860px) {
+    .model-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .model { padding: 8px 8px 12px; border-radius: 18px; }
+    .model-meta { font-size: 13px; gap: 6px; }
+    .model-meta .dot { width: 10px; height: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .model, .model.selected::after, .hero { animation: none !important; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* Brand logo */
+  .brand { display: inline-flex; align-items: center; }
+  .brand img { height: 30px; width: auto; filter: drop-shadow(0 0 6px rgba(68,214,44,.45)); }
+  footer .brand img { height: 22px; }
+
+  @media (max-width: 960px) {
+    .hero { display: block; min-height: 0; background-size: 120vw auto; background-position: 60% 18%; }
+    .hero::before { display: none; }
+    .hero-inner { padding-top: 64px; }
+  }
+
+  .menu-toggle, .mobile-nav { display: none; }
+  .menu-toggle {
+    width: 48px; height: 48px; flex: 0 0 48px; align-items: center; justify-content: center;
+    flex-direction: column; gap: 5px; border: 1px solid var(--line); border-radius: 50%;
+    background: transparent; color: var(--text); cursor: pointer;
+  }
+  .menu-line { display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
+  .menu-toggle[aria-expanded="true"] .menu-line:first-child { transform: translateY(7px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] .menu-line:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] .menu-line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .mobile-nav[hidden] { display: none; }
+  .mobile-nav:not([hidden]) {
+    position: absolute; top: calc(100% - 1px); inset-inline: max(16px, calc((100% - 600px) / 2));
+    z-index: 21; display: grid; gap: 4px; padding: 8px;
+    border: 1px solid var(--line); border-radius: 16px; background: var(--bg);
+  }
+  .mobile-nav a { display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 10px; }
+  .mobile-nav a:active { background: rgba(68,214,44,.12); }
+
+  @media (max-width: 960px) {
+    header { inset-inline: 0; }
+    .bar { height: 76px; gap: 12px; justify-content: flex-start; }
+    nav.main { display: none; }
+    .menu-toggle { display: inline-flex; }
+    .lang { margin-inline-start: auto; }
+    .lang select { min-height: 44px; }
+    .hero {
+      display: block; min-height: 0; padding-top: 0;
+      background-size: min(110vw, 740px) auto; background-position: 50% 68px; background-repeat: no-repeat;
+      animation: none;
+    }
+    .hero::before {
+      display: block;
+      background: linear-gradient(180deg, rgba(10,9,8,.02) 0%, rgba(10,9,8,.04) 53%, rgba(10,9,8,.96) 100%);
+    }
+    .hero-inner { padding-top: clamp(320px, 95vw, 600px); padding-bottom: 36px; }
+    .hero-text { max-width: 680px; margin-inline: auto; }
+    h1 { font-size: clamp(42px, 8.8vw, 76px); }
+    .cta-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 28px; }
+    .btn { width: 100%; min-height: 52px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 38px; }
+    .stat { min-width: 0; border: 0; margin: 0; padding: 0; }
+    .stat b { font-size: clamp(22px, 5vw, 30px); white-space: nowrap; }
+    .stat span { display: block; font-size: clamp(12px, 2vw, 14px); line-height: 1.35; }
+    .split, .order { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .model-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 2vw, 16px); }
+    .model { min-width: 0; padding: 8px; }
+    .model-meta { gap: 6px; font-size: clamp(11px, 1.8vw, 15px); }
+    .model-meta .dot { width: 10px; height: 10px; }
+    section { padding: clamp(52px, 8vw, 72px) 0; }
+    .band { margin-top: 40px !important; }
+    .faq { margin-top: 32px; }
+    summary { min-height: 44px; }
+    input, select.field { width: 100%; min-height: 48px; }
+    .model-img.is-missing .image-fallback { font-size: 11px; }
+  }
+
+  @media (max-width: 640px) {
+    html { scroll-padding-top: 20px; }
+    .container { padding-left: max(18px, env(safe-area-inset-left)); padding-right: max(18px, env(safe-area-inset-right)); }
+    .hero { background-size: min(110vw, 620px) auto; }
+    .hero-inner { padding-top: clamp(320px, 98vw, 560px); padding-bottom: 32px; }
+    h1 { margin-top: 18px; font-size: clamp(42px, 12.5vw, 68px); letter-spacing: -.05em; }
+    .hero-sub { margin-top: 18px; font-size: clamp(16px, 4.2vw, 18px); }
+    .stats { gap: 10px; margin-top: 32px; }
+    .stat span { font-size: clamp(11px, 3.2vw, 13px); }
+    .model-grid { gap: 8px; margin-top: 28px; }
+    .model { padding: 6px; border-radius: 14px; }
+    .model-img { border-radius: 10px; }
+    .model-meta { gap: 4px; margin-top: 10px; font-size: 11px; }
+    .model-meta .dot { width: 8px; height: 8px; }
+    .model, .model.selected::after { animation: none; }
+    .model-img.is-missing .image-fallback { padding: 6px; font-size: 10px; }
+    .item { padding: 22px 0; }
+    .item p, .band p, details p { font-size: 16px; }
+    .band { align-items: stretch; gap: 18px; padding: 24px 0; }
+    .band h3 { font-size: clamp(20px, 5.6vw, 24px); }
+    .faq { margin-top: 26px; }
+    details { padding: 18px 0; }
+    .price { font-size: clamp(44px, 13vw, 60px); }
+    .swatch { width: 44px; height: 44px; }
+    footer { padding: 28px 0 max(28px, env(safe-area-inset-bottom)); }
+    footer .container { align-items: flex-start; }
+    footer nav { gap: 16px; }
+  }
+  @media (hover: none) {
+    .model:hover { border-color: var(--line); }
+    .model:hover .model-img img { transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+
+  /* Entry screen: logo + Enter, then the video */
+  #splash {
+    position: fixed; inset: 0; z-index: 100; background: #000; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px;
+    transition: opacity .8s ease, visibility .8s;
+  }
+  #splash.done { opacity: 0; visibility: hidden; }
+  .splash-logo { width: min(80vw, 640px); height: auto; animation: fadeIn .9s ease both; margin-bottom: 8px; }
+  .enter {
+    padding: 16px 44px; border-radius: 999px; border: 1px solid #44D62C; background: transparent;
+    color: #44D62C; font-weight: 700; font-size: 16px; letter-spacing: .12em; cursor: pointer;
+    transition: background-color .2s, color .2s;
+  }
+  .enter:hover, .enter:focus-visible { background: #44D62C; color: #04120A; }
+  #introVideo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; background: #000; }
+  .splash-hidden { display: none !important; }
+  .skip { position: absolute; right: 24px; bottom: 24px; z-index: 2; padding: 10px 18px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.35); background: rgba(0,0,0,.45); color: #F3EFE8; font-size: 13px; cursor: pointer;
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .skip:hover, .skip:focus-visible { background: #F3EFE8; color: #000; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .splash-logo { animation: none; } }
+</style>
+</head>
+<body>
+
+<div id="splash" aria-label="Razer BlackShark V2">
+  <img class="splash-logo" id="splashLogo" src="assets/logo.png" alt="Razer">
+  <button class="enter" id="enterBtn" type="button">ENTRER · دخول</button>
+  <button class="skip splash-hidden" id="skipBtn" type="button">Passer · تخطي</button>
+  <video id="introVideo" playsinline webkit-playsinline preload="none" src="assets/intro.mp4"></video>
+</div>
+
+<header>
+  <div class="container bar">
+    <a class="brand" href="#top" aria-label="Razer BlackShark V2"><img src="assets/logo.png" alt="Razer" decoding="async" fetchpriority="high"></a>
+    <nav class="main" aria-label="Principal">
+      <a href="#top" aria-current="page" data-i="nHome">Accueil</a>
+      <a href="#features" data-i="nFeat">Caractéristiques</a>
+      <a href="#models" data-i="nModels">Modèles</a>
+      <a href="#faq" data-i="nFaq">FAQ</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-controls="mobileNav" aria-expanded="false">
+      <span class="menu-line" aria-hidden="true"></span>
+      <span class="menu-line" aria-hidden="true"></span>
+      <span class="menu-line" aria-hidden="true"></span>
+      <span class="sr-only" data-i="nMenu">Menu</span>
+    </button>
+    <div class="lang">
+      <select id="langSelect" aria-label="Langue">
+        <option value="fr">FR</option>
+        <option value="ar">AR</option>
+      </select>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation principale" hidden>
+    <a href="#top" aria-current="page" data-i="nHome">Accueil</a>
+    <a href="#features" data-i="nFeat">Caractéristiques</a>
+    <a href="#models" data-i="nModels">Modèles</a>
+    <a href="#faq" data-i="nFaq">FAQ</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="BlackShark V2">
+    <canvas class="hero-fx" id="heroFx" aria-hidden="true"></canvas>
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <span class="tag" data-i="tag">Son immersif</span>
+        <h1>BlackShark<span data-i="h1accent">V2 — Écoutez plus.</span></h1>
+        <p class="hero-sub" data-i="heroSub">Casque gaming avec son surround 7.1, micro ultra-clair et confort pour de longues sessions.</p>
+        <div class="cta-row">
+          <a class="btn btn-solid" href="#order" data-i="buyNow">Acheter maintenant</a>
+          <a class="btn" href="#features" data-i="learnMore">Découvrir</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>7.1</b><span data-i="s1">Son surround</span></div>
+          <div class="stat"><b>≈262 g</b><span data-i="s2">Ultra léger</span></div>
+          <div class="stat"><b>Hi-Fi</b><span data-i="s3">Son haute fidélité</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-bottom">
+    <canvas class="hero-fx" id="bottomFx" aria-hidden="true"></canvas>
+  <section id="features" style="padding-top:0">
+    <div class="container split">
+      <div>
+        <span class="eyebrow" data-i="whyEyebrow">Caractéristiques</span>
+        <h2 data-i="whyTitle">Pourquoi choisir <span>BlackShark V2 ?</span></h2>
+        <p class="lead" data-i="whyLead">Un son immersif, un confort pensé pour durer et un micro qui se fait entendre.</p>
+      </div>
+      <div class="list">
+        <div class="item"><h3 data-i="f1t">Son surround 7.1</h3><p data-i="f1p">Entendez chaque pas et chaque tir avec précision.</p></div>
+        <div class="item"><h3 data-i="f2t">Ultra léger</h3><p data-i="f2p">Environ 262 g pour un port toute la session.</p></div>
+        <div class="item"><h3 data-i="f3t">Micro ultra-clair</h3><p data-i="f3p">Une voix nette pour votre équipe.</p></div>
+        <div class="item"><h3 data-i="f4t">Confort extrême</h3><p data-i="f4p">Coussinets doux et serre-tête confortable.</p></div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="band" style="margin-top:80px">
+        <div>
+          <h3 data-i="promoT">Profitez d'un son exceptionnel dès aujourd'hui</h3>
+          <p data-i="promoP">BlackShark V2 — Plus qu'un casque, un avantage en jeu.</p>
+        </div>
+        <a class="btn btn-solid" href="#order" data-i="buyNow">Acheter maintenant</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="models" class="models">
+    <div class="container">
+      <span class="eyebrow reveal" data-i="mEyebrow">Modèles</span>
+      <h2 class="reveal" data-i="mTitle">Choisissez votre <span>couleur</span></h2>
+      <p class="lead reveal" data-i="mLead">Trois finitions pour s'accorder à votre setup.</p>
+      <div class="model-grid">
+        <div class="reveal" style="--d:0s"><button class="model" type="button" data-color="black" aria-pressed="true"><div class="model-img"><img src="assets/headset-bg.webp" alt="BlackShark V2 Noir" loading="lazy" decoding="async"><span class="image-fallback" data-i="imageUnavailable">Image indisponible</span></div><div class="model-meta"><span class="dot" style="background:#1B1A18"></span><b></b></div></button></div>
+        <div class="reveal" style="--d:.12s"><button class="model" type="button" data-color="green" aria-pressed="false"><div class="model-img"><img src="assets/green.webp" alt="BlackShark V2 Vert" loading="lazy" decoding="async"><span class="image-fallback" data-i="imageUnavailable">Image indisponible</span></div><div class="model-meta"><span class="dot" style="background:#44D62C"></span><b></b></div></button></div>
+        <div class="reveal" style="--d:.24s"><button class="model" type="button" data-color="white" aria-pressed="false"><div class="model-img"><img src="assets/white.webp" alt="BlackShark V2 Blanc" loading="lazy" decoding="async"><span class="image-fallback" data-i="imageUnavailable">Image indisponible</span></div><div class="model-meta"><span class="dot" style="background:#F2F2F2"></span><b></b></div></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="container">
+      <span class="eyebrow" data-i="faqEyebrow">FAQ</span>
+      <h2 data-i="faqTitle">Questions fréquentes</h2>
+      <div class="faq">
+        <details><summary data-i="q1">Le casque est-il compatible avec mon appareil ?</summary><p data-i="a1">Vérifiez la compatibilité avec votre PC, console ou téléphone avant de commander, ou demandez-nous directement sur WhatsApp.</p></details>
+        <details><summary data-i="q2">La livraison est-elle disponible partout en Algérie ?</summary><p data-i="a2">Oui, nous livrons dans toutes les wilayas. Le paiement se fait à la réception.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="order" style="padding-top:0">
+    <div class="container order">
+      <div>
+        <span class="eyebrow" data-i="oEyebrow">Commander</span>
+        <h2 data-i="oTitle">Prenez le son <span>en main.</span></h2>
+        <p class="lead" data-i="oLead">Livraison dans toute l'Algérie. Paiement à la livraison.</p>
+        <div class="price"><span id="price"></span><small data-i="currency">DA</small></div>
+        <div class="swatches" role="group" aria-label="Couleur">
+          <button class="swatch" type="button" data-color="black" aria-label="Black" aria-pressed="true" style="background:#1B1A18"></button>
+          <button class="swatch" type="button" data-color="white" aria-label="White" aria-pressed="false" style="background:#F2F2F2"></button>
+          <button class="swatch" type="button" data-color="green" aria-label="Green" aria-pressed="false" style="background:#44D62C"></button>
+          <span class="swatch-label" id="colorLabel">Noir</span>
+        </div>
+      </div>
+      <form id="orderForm" novalidate>
+        <label><span data-i="fName">Nom complet</span><input name="name" required autocomplete="name"><span class="error" id="e-name"></span></label>
+        <label><span data-i="fPhone">Téléphone</span><input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="05 00 00 00 00"><span class="error" id="e-phone"></span></label>
+        <label><span data-i="fWilaya">Wilaya</span><input name="wilaya" required><span class="error" id="e-wilaya"></span></label>
+        <label><span data-i="fColor">Couleur</span>
+          <select name="color" id="colorSelect" class="field">
+            <option value="black">Noir</option>
+            <option value="green">Vert</option>
+            <option value="white">Blanc</option>
+          </select>
+        </label>
+        <button class="btn btn-solid" type="submit" data-i="fSubmit">Commander maintenant</button>
+        <p class="thanks" id="thanks" role="status"></p>
+      </form>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <span class="brand"><img src="assets/logo.png" alt="Razer"></span>
+    <nav aria-label="Pied de page">
+      <a href="#top" data-i="nHome">Accueil</a>
+      <a href="#features" data-i="nFeat">Caractéristiques</a>
+      <a href="#models" data-i="nModels">Modèles</a>
+      <a href="#faq" data-i="nFaq">FAQ</a>
+    </nav>
+    <span data-i="footer">© 2026 BlackShark V2 · Tous droits réservés</span>
+  </div>
+</footer>
+
+<script>
+/* ============ CONFIG : modifiez seulement cette partie ============ */
+const CONFIG = {
+  price: "14 000",                  // السعر بالدينار
+  whatsapp: "213XXXXXXXXX",         // numéro WhatsApp, format international sans +
+};
+/* ================================================================== */
+
+const T = {
+  fr: {
+    nHome:"Accueil", nFeat:"Caractéristiques", nModels:"Modèles", nFaq:"FAQ", nMenu:"Menu",
+    tag:"Son immersif", h1accent:"Écoutez plus.",
+    heroSub:"Casque gaming avec son surround 7.1, micro ultra-clair et confort pour de longues sessions.",
+    buyNow:"Acheter maintenant", learnMore:"Découvrir",
+    s1:"Son surround", s2:"Ultra léger", s3:"Son haute fidélité",
+    whyEyebrow:"Caractéristiques",
+    whyTitle:'Pourquoi choisir <span>BlackShark V2 ?</span>',
+    whyLead:"Un son immersif, un confort pensé pour durer et un micro qui se fait entendre.",
+    f1t:"Son surround 7.1", f1p:"Entendez chaque pas et chaque tir avec précision.",
+    f2t:"Ultra léger", f2p:"Environ 262 g pour un port toute la session.",
+    f3t:"Micro ultra-clair", f3p:"Une voix nette pour votre équipe.",
+    f4t:"Confort extrême", f4p:"Coussinets doux et serre-tête confortable.",
+    promoT:"Profitez d'un son exceptionnel dès aujourd'hui",
+    promoP:"BlackShark V2 — Plus qu'un casque, un avantage en jeu.",
+    faqEyebrow:"FAQ", faqTitle:"Questions fréquentes",
+    q1:"Le casque est-il compatible avec mon appareil ?", a1:"Vérifiez la compatibilité avec votre PC, console ou téléphone avant de commander, ou demandez-nous directement sur WhatsApp.",
+    q2:"La livraison est-elle disponible partout en Algérie ?", a2:"Oui, nous livrons dans toutes les wilayas. Le paiement se fait à la réception.",
+    oEyebrow:"Commander", oTitle:'Prenez le son <span>en main.</span>',
+    oLead:"Livraison dans toute l'Algérie. Paiement à la livraison.", currency:"DA",
+    fName:"Nom complet", fPhone:"Téléphone", fWilaya:"Wilaya", fColor:"Couleur", fSubmit:"Commander maintenant",
+    eName:"Entrez votre nom complet.", ePhone:"Entrez un numéro valide (ex. 05 00 00 00 00).", eWilaya:"Entrez votre wilaya.",
+    thanks:"Merci ! Une fenêtre WhatsApp s'ouvre pour confirmer votre commande.",
+    footer:"© 2026 BlackShark V2 · Tous droits réservés",
+    colors:{black:"Noir", green:"Vert", white:"Blanc"},
+    mEyebrow:"Modèles", mTitle:'Choisissez votre <span>couleur</span>', mLead:"Trois finitions pour s'accorder à votre setup. Cliquez sur un modèle pour le sélectionner.",
+    imageUnavailable:"Image indisponible"
+  },
+  ar: {
+    nHome:"الرئيسية", nFeat:"المميزات", nModels:"الموديلات", nFaq:"الأسئلة", nMenu:"القائمة",
+    tag:"صوت غامر", h1accent:"استمع أكثر.",
+    heroSub:"سماعة ألعاب بصوت محيطي 7.1 وميكروفون واضح وراحة لجلسات طويلة.",
+    buyNow:"اطلب الآن", learnMore:"اكتشف",
+    s1:"صوت محيطي", s2:"خفيف الوزن", s3:"صوت عالي الدقة",
+    whyEyebrow:"المميزات",
+    whyTitle:'لماذا تختار <span>BlackShark V2؟</span>',
+    whyLead:"صوت غامر، راحة مصممة لتدوم، وميكروفون يُسمع بوضوح.",
+    f1t:"صوت محيطي 7.1", f1p:"اسمع كل خطوة وكل طلقة بدقة.",
+    f2t:"خفيف الوزن", f2p:"حوالي 262 غ لترتديه طوال الجلسة.",
+    f3t:"ميكروفون واضح", f3p:"صوت نقي لفريقك.",
+    f4t:"راحة فائقة", f4p:"وسادات ناعمة وعصابة رأس مريحة.",
+    promoT:"استمتع بصوت استثنائي اليوم",
+    promoP:"BlackShark V2 — أكثر من سماعة، ميزة في اللعب.",
+    faqEyebrow:"الأسئلة", faqTitle:"أسئلة شائعة",
+    q1:"هل السماعة متوافقة مع جهازي؟", a1:"تحقق من التوافق مع الحاسوب أو الكونسول أو الهاتف قبل الطلب، أو راسلنا مباشرة على واتساب.",
+    q2:"هل التوصيل متوفر في كل الجزائر؟", a2:"نعم، نوصل إلى كل الولايات. والدفع عند الاستلام.",
+    oEyebrow:"اطلب", oTitle:'تحكّم بالصوت <span>بين يديك.</span>',
+    oLead:"توصيل إلى كل الجزائر. الدفع عند الاستلام.", currency:"دج",
+    fName:"الاسم الكامل", fPhone:"رقم الهاتف", fWilaya:"الولاية", fColor:"اللون", fSubmit:"اطلب الآن",
+    eName:"أدخل اسمك الكامل.", ePhone:"أدخل رقماً صحيحاً (مثال: 05 00 00 00 00).", eWilaya:"أدخل ولايتك.",
+    thanks:"شكراً لك! ستفتح نافذة واتساب لتأكيد طلبك.",
+    footer:"© 2026 BlackShark V2 · جميع الحقوق محفوظة",
+    colors:{black:"أسود", green:"أخضر", white:"أبيض"},
+    mEyebrow:"الموديلات", mTitle:'اختر <span>لونك</span>', mLead:"ثلاثة ألوان تناسب إعدادك. اضغط على الموديل لاختياره.",
+    imageUnavailable:"الصورة غير متوفرة"
+  }
+};
+
+let lang = "fr", color = "black";
+
+function applyLang(l) {
+  lang = l;
+  const d = T[l];
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+  document.body.setAttribute("dir", l === "ar" ? "rtl" : "ltr");
+  document.querySelectorAll("[data-i]").forEach(el => {
+    const v = d[el.dataset.i];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  document.getElementById("langSelect").value = l;
+  document.getElementById("thanks").textContent = d.thanks;
+  document.querySelectorAll("#colorSelect option").forEach(o => o.textContent = d.colors[o.value]);
+  document.querySelectorAll(".model").forEach(m => { m.querySelector("b").textContent = d.colors[m.dataset.color]; });
+  setColor(color);
+}
+document.getElementById("langSelect").addEventListener("change", e => applyLang(e.target.value));
+
+const menuButton = document.getElementById("menuToggle");
+const mobileNav = document.getElementById("mobileNav");
+const siteHeader = document.querySelector("header");
+
+function closeMobileNav(restoreFocus = false) {
+  mobileNav.hidden = true;
+  menuButton.setAttribute("aria-expanded", "false");
+  if (restoreFocus) menuButton.focus();
+}
+
+menuButton.addEventListener("click", () => {
+  const open = menuButton.getAttribute("aria-expanded") !== "true";
+  menuButton.setAttribute("aria-expanded", String(open));
+  mobileNav.hidden = !open;
+  if (open) mobileNav.querySelector("a").focus();
+});
+mobileNav.addEventListener("click", e => {
+  if (e.target.closest("a")) closeMobileNav();
+});
+document.addEventListener("click", e => {
+  if (!siteHeader.contains(e.target)) closeMobileNav();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !mobileNav.hidden) closeMobileNav(true);
+});
+const desktopQuery = matchMedia("(min-width: 961px)");
+if (desktopQuery.addEventListener) desktopQuery.addEventListener("change", e => {
+  if (e.matches) closeMobileNav();
+});
+else if (desktopQuery.addListener) desktopQuery.addListener(e => {
+  if (e.matches) closeMobileNav();
+});
+
+function setColor(c) {
+  color = c;
+  document.querySelectorAll(".model").forEach(m => {
+    const on = m.dataset.color === c;
+    m.classList.toggle("selected", on);
+    m.setAttribute("aria-pressed", on);
+  });
+  document.querySelectorAll(".swatch").forEach(s => s.setAttribute("aria-pressed", s.dataset.color === c));
+  document.getElementById("colorSelect").value = c;
+  document.getElementById("colorLabel").textContent = T[lang].colors[c];
+}
+document.querySelectorAll(".swatch").forEach(s => s.addEventListener("click", () => setColor(s.dataset.color)));
+document.getElementById("colorSelect").addEventListener("change", e => setColor(e.target.value));
+
+// Apply config
+document.getElementById("price").textContent = CONFIG.price;
+
+// Entry: the logo and ENTRER show first. Clicking ENTRER plays the video with sound, then the product page appears.
+(function () {
+  const splash = document.getElementById("splash");
+  const logo = document.getElementById("splashLogo");
+  const btn = document.getElementById("enterBtn");
+  const skip = document.getElementById("skipBtn");
+  const video = document.getElementById("introVideo");
+  const originalVideoSrc = video.getAttribute("src") || "";
+  let done = false;
+  let blobUrl = "";
+
+  function releaseBlob(restoreSource) {
+    if (!blobUrl) return;
+    const activeBlobUrl = blobUrl;
+    if (restoreSource && video.src === activeBlobUrl) video.src = originalVideoSrc;
+    blobUrl = "";
+    URL.revokeObjectURL(activeBlobUrl);
+  }
+
+  function finish() {
+    if (done) return;
+    done = true;
+    video.pause();
+    releaseBlob(false);
+    splash.classList.add("done");
+    setTimeout(() => splash.remove(), 900);
+  }
+
+  function restoreEntry() {
+    if (done) return;
+    video.pause();
+    video.style.display = "none";
+    skip.classList.add("splash-hidden");
+    logo.classList.remove("splash-hidden");
+    btn.classList.remove("splash-hidden");
+    releaseBlob(true);
+  }
+
+  // Turn the embedded video into a Blob URL (more reliable than a long data: address)
+  (function () {
+    const src = video.getAttribute("src") || "";
+    if (!src.startsWith("data:")) return;
+    try {
+      const bin = atob(src.split(",")[1]);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      blobUrl = URL.createObjectURL(new Blob([bytes], { type: "video/mp4" }));
+      video.src = blobUrl;
+    } catch (e) {}
+  })();
+
+  btn.addEventListener("click", () => {
+    logo.classList.add("splash-hidden");
+    btn.classList.add("splash-hidden");
+    video.style.display = "block";
+    skip.classList.remove("splash-hidden");
+    video.muted = false;
+    video.currentTime = 0;
+    video.play().catch(restoreEntry);
+  });
+  video.addEventListener("ended", finish);
+  video.addEventListener("error", restoreEntry);
+  skip.addEventListener("click", finish);
+})();
+
+
+
+// Order form: validate, then open WhatsApp with the details
+const PHONE = /^(0|\+213)[5-7]\d{8}$/;
+document.getElementById("orderForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target;
+  const rules = {
+    name:   [v => v.length > 1, "eName"],
+    phone:  [v => PHONE.test(v.replace(/\s/g, "")), "ePhone"],
+    wilaya: [v => v.length > 1, "eWilaya"]
+  };
+  let first = null;
+  Object.entries(rules).forEach(([n, [ok, msg]]) => {
+    const el = f.elements[n];
+    const good = ok(el.value.trim());
+    el.setAttribute("aria-invalid", String(!good));
+    document.getElementById("e-" + n).textContent = good ? "" : T[lang][msg];
+    if (!good && !first) first = el;
+  });
+  if (first) { first.focus(); return; }
+  const text = `BlackShark V2\nNom: ${f.elements.name.value.trim()}\nTél: ${f.elements.phone.value.trim()}\nWilaya: ${f.elements.wilaya.value.trim()}\nCouleur: ${T[lang].colors[color]}`;
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank");
+  document.getElementById("thanks").style.display = "block";
+});
+
+/* Animated background: drifting green waves and a slow light sweep */
+function initWaves(id, shift, count) {
+  const c = document.getElementById(id);
+  const ctx = c.getContext("2d");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const lowPower = matchMedia("(max-width: 640px)").matches;
+  let w = 0, h = 0, dpr = 1;
+  let inView = !("IntersectionObserver" in window);
+  let frame = 0;
+  const start = performance.now();
+
+  function fit() {
+    dpr = Math.min(window.devicePixelRatio || 1, lowPower ? 1.25 : 2);
+    const r = c.getBoundingClientRect();
+    w = Math.max(1, r.width); h = Math.max(1, r.height);
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (reduce) draw(0);
+  }
+
+  const waves = Array.from({ length: lowPower ? Math.ceil(count * .6) : count }, (_, i) => ({
+    base: shift + .30 + i * .09,
+    amp: 18 + i * 9,
+    freq: .004 + i * .0015,
+    speed: .35 + i * .12,
+    phase: i * 1.3,
+    alpha: .18 + i * .05
+  }));
+
+  function draw(t) {
+    ctx.clearRect(0, 0, w, h);
+    const sx = w * (.5 + .22 * Math.sin(t * .18));
+    const g = ctx.createRadialGradient(sx, h * .55, 0, sx, h * .55, Math.max(w, h) * .55);
+    g.addColorStop(0, "rgba(68,214,44,.14)");
+    g.addColorStop(1, "rgba(68,214,44,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+
+    waves.forEach(wv => {
+      ctx.beginPath();
+      for (let x = 0; x <= w + 8; x += lowPower ? 14 : 8) {
+        const y = h * wv.base
+          + Math.sin(x * wv.freq + t * wv.speed + wv.phase) * wv.amp
+          + Math.sin(x * wv.freq * .5 - t * wv.speed * .6) * wv.amp * .4;
+        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = `rgba(68,214,44,${wv.alpha})`;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    });
+  }
+
+  function animate(now) {
+    frame = 0;
+    if (reduce || !inView || document.hidden) return;
+    draw((now - start) / 1000);
+    frame = requestAnimationFrame(animate);
+  }
+
+  function syncAnimation() {
+    if (reduce || !inView || document.hidden) {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      return;
+    }
+    if (!frame) frame = requestAnimationFrame(animate);
+  }
+
+  fit();
+  window.addEventListener("resize", fit, { passive: true });
+  document.addEventListener("visibilitychange", syncAnimation);
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      inView = entries.some(entry => entry.isIntersecting);
+      syncAnimation();
+    });
+    observer.observe(c);
+  }
+  syncAnimation();
+}
+initWaves("heroFx", 0, 6);
+initWaves("bottomFx", -.2, 5);
+
+// Show a clear fallback when an optional color photo was not supplied.
+document.querySelectorAll(".model-img img").forEach(img => {
+  const markMissing = () => img.closest(".model-img").classList.add("is-missing");
+  img.addEventListener("error", markMissing, { once: true });
+  if (img.complete && !img.naturalWidth) markMissing();
+});
+
+// Model cards: tilt on pointer devices, select and go to the order form on click.
+const canTiltModels = matchMedia("(hover: hover) and (pointer: fine)").matches;
+document.querySelectorAll(".model").forEach(card => {
+  const img = card.querySelector(".model-img");
+  if (canTiltModels) {
+    card.addEventListener("pointermove", e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      img.style.transform = `perspective(700px) rotateY(${x * 14}deg) rotateX(${-y * 12}deg)`;
+    });
+    card.addEventListener("pointerleave", () => { img.style.transform = ""; });
+  }
+  card.addEventListener("click", () => {
+    setColor(card.dataset.color);
+    document.getElementById("order").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
+
+// Reveal sections as they scroll into view
+if ("IntersectionObserver" in window) {
+  const revealIO = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll(".reveal").forEach(el => revealIO.observe(el));
+} else {
+  document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+}
+
+applyLang("fr");
+</script>
+</body>
+</html>
