@@ -151,11 +151,14 @@ textarea{min-height:76px}
 </section>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
 <script>
 // WhatsApp number shown on the Thank You page (international format, no +)
 var WA_NUMBER = "213559485511";
-// Email address that receives the briefs (sent through FormSubmit.co, no server needed)
-var EMAIL = "abdeljalilfellah30@gmail.com";
+var EMAILJS_PUBLIC_KEY = "xHh5TuOCfNnHK3H9C";
+var EMAILJS_SERVICE_ID = "service_rfuza46";
+var EMAILJS_TEMPLATE_ID = "template_8dqjhtg";
+if (window.emailjs) window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
 
 var lang = "en", cur = 0, V = {}, sending = false;
 var YN = ["Yes|نعم", "No|لا"];
@@ -322,15 +325,19 @@ function message() {
 }
 
 function sendEmail() {
-  if (!EMAIL) return Promise.reject(new Error("no email"));
+  if (!window.emailjs) return Promise.reject(new Error("EmailJS SDK unavailable"));
   var name = (V[key(0, 0)] || "").trim(), em = (V[key(0, 3)] || "").trim();
-  var body = {_subject: "New website project brief – " + name, _template: "box", _captcha: "false", _honey: "",
-    name: name, phone: (V[key(0, 2)] || "").trim(), message: message()};
-  if (em) body.email = em;
-  return fetch("https://formsubmit.co/ajax/" + EMAIL, {
-    method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"}, body: JSON.stringify(body)
-  }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || String(d.success) !== "true") { var e = new Error(d.message || ("HTTP " + r.status)); e.server = true; throw e; } }); })
-    .then(function () {});
+  var templateParams = {
+    name: name,
+    phone: (V[key(0, 2)] || "").trim(),
+    email: em,
+    message: message()
+  };
+  return window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams).catch(function (response) {
+    var e = new Error(response && (response.text || response.message) || "EmailJS request failed");
+    e.server = !!(response && response.status);
+    throw e;
+  });
 }
 
 $("prev").onclick = function () { if (cur > 0) { cur--; render(); } };
